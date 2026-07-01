@@ -1,0 +1,19 @@
+# Archivos temporales y de caché
+*.log
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Archivos de configuración locales
+.env
+.env.local
+
+# Archivos de Node.js (si se agrega en el futuro)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Archivos de construcción (si se agrega en el futuro)
+dist/
+build/

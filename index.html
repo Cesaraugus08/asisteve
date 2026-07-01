@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refugios y Centros de Acopio - Venezuela</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏠 Refugios y Centros de Acopio</h1>
+            <p class="subtitle">Información actualizada - Venezuela</p>
+            <button id="limpiarDatosBtn" class="reset-btn">🔄 Resetear Datos</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Sección de búsqueda y filtros -->
+        <section class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar por nombre, estado o municipio...">
+                <button id="searchBtn">🔍</button>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Todos</button>
+                <button class="filter-btn" data-filter="activo">Activo</button>
+                <button class="filter-btn" data-filter="lleno">Lleno</button>
+            </div>
+
+            <div class="filter-buttons" style="margin-top: 15px;">
+                <div class="custom-dropdown" id="estadoDropdown">
+                    <button class="dropdown-btn" id="estadoDropdownBtn">
+                        <span id="estadoDropdownText">Todos los Estados</span>
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+                    <div class="dropdown-content" id="estadoDropdownContent">
+                        <div class="dropdown-item" data-value="">Todos los Estados</div>
+                        <div class="dropdown-item" data-value="Amazonas">Amazonas</div>
+                        <div class="dropdown-item" data-value="Anzoátegui">Anzoátegui</div>
+                        <div class="dropdown-item" data-value="Apure">Apure</div>
+                        <div class="dropdown-item" data-value="Aragua">Aragua</div>
+                        <div class="dropdown-item" data-value="Barinas">Barinas</div>
+                        <div class="dropdown-item" data-value="Bolívar">Bolívar</div>
+                        <div class="dropdown-item" data-value="Carabobo">Carabobo</div>
+                        <div class="dropdown-item" data-value="Cojedes">Cojedes</div>
+                        <div class="dropdown-item" data-value="Delta Amacuro">Delta Amacuro</div>
+                        <div class="dropdown-item" data-value="Falcón">Falcón</div>
+                        <div class="dropdown-item" data-value="Guárico">Guárico</div>
+                        <div class="dropdown-item" data-value="Lara">Lara</div>
+                        <div class="dropdown-item" data-value="Mérida">Mérida</div>
+                        <div class="dropdown-item" data-value="Miranda">Miranda</div>
+                        <div class="dropdown-item" data-value="Monagas">Monagas</div>
+                        <div class="dropdown-item" data-value="Nueva Esparta">Nueva Esparta</div>
+                        <div class="dropdown-item" data-value="Portuguesa">Portuguesa</div>
+                        <div class="dropdown-item" data-value="Sucre">Sucre</div>
+                        <div class="dropdown-item" data-value="Táchira">Táchira</div>
+                        <div class="dropdown-item" data-value="Trujillo">Trujillo</div>
+                        <div class="dropdown-item" data-value="Vargas">Vargas</div>
+                        <div class="dropdown-item" data-value="Yaracuy">Yaracuy</div>
+                        <div class="dropdown-item" data-value="Zulia">Zulia</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estadísticas rápidas -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3 id="totalRefugios">0</h3>
+                <p>Total Refugios</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalCapacidad">0</h3>
+                <p>Capacidad Total</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="totalOcupacion">0</h3>
+                <p>Ocupación Actual</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="disponibilidad">0</h3>
+                <p>Disponibilidad</p>
+            </div>
+        </section>
+
+        <!-- Tabla de refugios -->
+        <section class="refugios-section">
+            <h2>Listado de Refugios y Centros de Acopio</h2>
+            <div class="view-toggle">
+                <button class="toggle-btn active" data-view-ref="table">📋 Tabla</button>
+                <button class="toggle-btn" data-view-ref="cards">📴 Tarjetas</button>
+            </div>
+            <div class="table-container" id="refugiosTableContainer">
+                <table id="refugiosTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Ubicación</th>
+                            <th>Capacidad Máxima</th>
+                            <th>Ocupación Actual</th>
+                            <th>Estado</th>
+                            <th>Contacto</th>
+                            <th class="action-column">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="refugiosBody">
+                        <!-- Los datos se cargarán dinámicamente con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="cards-container" id="refugiosCardsContainer" style="display: none;">
+                <!-- Las tarjetas se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de voluntarios -->
+        <section class="voluntarios-section">
+            <h2>🙋 Voluntarios Disponibles</h2>
+            
+            <div class="filters-voluntarios">
+                <div class="search-box">
+                    <input type="text" id="searchVoluntarios" placeholder="Buscar voluntario por nombre...">
+                    <button id="searchVoluntariosBtn">🔍</button>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter-vol="all">Todas las Áreas</button>
+                    <button class="filter-btn" data-filter-vol="medica">Médica</button>
+                    <button class="filter-btn" data-filter-vol="rescate">Rescate</button>
+                    <button class="filter-btn" data-filter-vol="logistica">Logística</button>
+                    <button class="filter-btn" data-filter-vol="cocina">Cocina</button>
+                </div>
+            </div>
+
+            <div class="view-toggle">
+                <button class="toggle-btn active" data-view-vol="table">📋 Tabla</button>
+                <button class="toggle-btn" data-view-vol="cards">📴 Tarjetas</button>
+            </div>
+
+            <div class="table-container" id="voluntariosTableContainer">
+                <table id="voluntariosTable">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Área de Especialidad</th>
+                            <th>Disponibilidad</th>
+                            <th class="action-column">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="voluntariosBody">
+                        <!-- Los datos se cargarán dinámicamente con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="cards-container" id="voluntariosCardsContainer" style="display: none;">
+                <!-- Las tarjetas se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Sección de afectados y necesidades -->
+        <section class="afectados-section">
+            <h2>🚨 Afectados y Necesidades</h2>
+            
+            <div class="filters-afectados">
+                <div class="search-box">
+                    <input type="text" id="searchAfectados" placeholder="Buscar por ubicación...">
+                    <button id="searchAfectadosBtn">🔍</button>
+                </div>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter-afect="all">Todas las Prioridades</button>
+                    <button class="filter-btn" data-filter-afect="alta">Alta</button>
+                    <button class="filter-btn" data-filter-afect="media">Media</button>
+                    <button class="filter-btn" data-filter-afect="baja">Baja</button>
+                </div>
+
+                <div class="filter-buttons" style="margin-top: 15px;">
+                    <select id="insumoFilter" class="filter-select">
+                        <option value="">Todos los Insumos</option>
+                        <option value="insumos médicos">Insumos médicos</option>
+                        <option value="agua potable">Agua potable</option>
+                        <option value="ropa">Ropa</option>
+                        <option value="alimentos no perecederos">Alimentos no perecederos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="view-toggle">
+                <button class="toggle-btn active" data-view-afect="table">📋 Tabla</button>
+                <button class="toggle-btn" data-view-afect="cards">📴 Tarjetas</button>
+            </div>
+
+            <div class="table-container" id="afectadosTableContainer">
+                <table id="afectadosTable">
+                    <thead>
+                        <tr>
+                            <th>Ubicación de la Contingencia</th>
+                            <th>Requerimientos</th>
+                            <th>Nivel de Prioridad</th>
+                            <th class="action-column">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="afectadosBody">
+                        <!-- Los datos se cargarán dinámicamente con JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            <div class="cards-container" id="afectadosCardsContainer" style="display: none;">
+                <!-- Las tarjetas se cargarán dinámicamente con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Formulario de agregar refugio -->
+        <section class="form-section">
+            <div class="form-header">
+                <h2>➕ Agregar Nuevo Refugio</h2>
+                <button class="form-toggle" id="toggleRefugioForm">Mostrar Formulario</button>
+            </div>
+            <div class="form-panel" id="refugioFormPanel">
+                <form id="refugioForm" class="form-container">
+                    <input type="hidden" id="refugioEditIndex" value="">
+                    <div class="form-group">
+                        <label for="refugioNombre">Nombre del Refugio *</label>
+                        <input type="text" id="refugioNombre" name="nombre" required>
+                        <div class="error-message" id="refugioNombreError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="refugioUbicacion">Ubicación (Estado/Municipio) *</label>
+                        <input type="text" id="refugioUbicacion" name="ubicacion" required>
+                        <div class="error-message" id="refugioUbicacionError"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="refugioCapacidad">Capacidad Máxima *</label>
+                            <input type="number" id="refugioCapacidad" name="capacidad" min="1" required>
+                            <div class="error-message" id="refugioCapacidadError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="refugioOcupacion">Ocupación Actual *</label>
+                            <input type="number" id="refugioOcupacion" name="ocupacion" min="0" required>
+                            <div class="error-message" id="refugioOcupacionError"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="refugioEstado">Estado *</label>
+                        <select id="refugioEstado" name="estado" required>
+                            <option value="">Seleccione...</option>
+                            <option value="activo">Activo</option>
+                            <option value="lleno">Lleno</option>
+                        </select>
+                        <div class="error-message" id="refugioEstadoError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="refugioContacto">Teléfono de Contacto *</label>
+                        <input type="tel" id="refugioContacto" name="contacto" required>
+                        <div class="error-message" id="refugioContactoError"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">Guardar Refugio</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Formulario de agregar voluntario -->
+        <section class="form-section">
+            <div class="form-header">
+                <h2>➕ Registrar Voluntario</h2>
+                <button class="form-toggle" id="toggleVoluntarioForm">Mostrar Formulario</button>
+            </div>
+            <div class="form-panel" id="voluntarioFormPanel">
+                <form id="voluntarioForm" class="form-container">
+                    <input type="hidden" id="voluntarioEditIndex" value="">
+                    <div class="form-group">
+                        <label for="voluntarioNombre">Nombre Completo *</label>
+                        <input type="text" id="voluntarioNombre" name="nombre" required>
+                        <div class="error-message" id="voluntarioNombreError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="voluntarioTelefono">Teléfono *</label>
+                        <input type="tel" id="voluntarioTelefono" name="telefono" required>
+                        <div class="error-message" id="voluntarioTelefonoError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="voluntarioEspecialidad">Área de Especialidad *</label>
+                        <select id="voluntarioEspecialidad" name="especialidad" required>
+                            <option value="">Seleccione...</option>
+                            <option value="medica">Médica</option>
+                            <option value="rescate">Rescate</option>
+                            <option value="logistica">Logística</option>
+                            <option value="cocina">Cocina</option>
+                        </select>
+                        <div class="error-message" id="voluntarioEspecialidadError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="voluntarioDisponibilidad">Disponibilidad *</label>
+                        <select id="voluntarioDisponibilidad" name="disponibilidad" required>
+                            <option value="">Seleccione...</option>
+                            <option value="disponible">Disponible</option>
+                            <option value="ocupado">Ocupado</option>
+                            <option value="no disponible">No Disponible</option>
+                        </select>
+                        <div class="error-message" id="voluntarioDisponibilidadError"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">Registrar Voluntario</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Formulario de reportar afectado -->
+        <section class="form-section">
+            <div class="form-header">
+                <h2>➕ Reportar Afectado/Necesidad</h2>
+                <button class="form-toggle" id="toggleAfectadoForm">Mostrar Formulario</button>
+            </div>
+            <div class="form-panel" id="afectadoFormPanel">
+                <form id="afectadoForm" class="form-container">
+                    <input type="hidden" id="afectadoEditIndex" value="">
+                    <div class="form-group">
+                        <label for="afectadoUbicacion">Ubicación de la Contingencia *</label>
+                        <input type="text" id="afectadoUbicacion" name="ubicacion" required>
+                        <div class="error-message" id="afectadoUbicacionError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Requerimientos *</label>
+                        <div class="checkbox-group" id="requerimientosButtons">
+                            <div class="toggle-option" data-value="insumos médicos">Insumos médicos</div>
+                            <div class="toggle-option" data-value="agua potable">Agua potable</div>
+                            <div class="toggle-option" data-value="ropa">Ropa</div>
+                            <div class="toggle-option" data-value="alimentos no perecederos">Alimentos no perecederos</div>
+                        </div>
+                        <input type="hidden" id="requerimientosHidden" name="requerimientos">
+                        <div class="error-message" id="afectadoRequerimientosError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="afectadoPrioridad">Nivel de Prioridad *</label>
+                        <select id="afectadoPrioridad" name="prioridad" required>
+                            <option value="">Seleccione...</option>
+                            <option value="alta">Alta</option>
+                            <option value="media">Media</option>
+                            <option value="baja">Baja</option>
+                        </select>
+                        <div class="error-message" id="afectadoPrioridadError"></div>
+                    </div>
+                    <button type="submit" class="submit-btn">Reportar Necesidad</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Información adicional -->
+        <section class="info-section">
+            <h2>Información Importante</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>📞 Contacto de Emergencia</h3>
+                    <p>Si necesitas ayuda urgente, comunícate con los números de emergencia locales.</p>
+                </div>
+                <div class="info-card">
+                    <h3>📍 Cómo llegar</h3>
+                    <p>Verifica la ubicación exacta antes de dirigirte a cualquier refugio.</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎒 Qué llevar</h3>
+                    <p>Documentos, medicamentos básicos, agua y alimentos no perecederos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón flotante para agregar registros -->
+    <button id="fabAdd" class="fab">➕</button>
+
+    <!-- Modal de selección de tipo de registro -->
+    <div id="modalRegistro" class="modal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h2>¿Qué deseas registrar?</h2>
+            <div class="modal-options">
+                <button class="modal-option" data-form="refugio">
+                    <span class="modal-icon">🏠</span>
+                    <span class="modal-text">Nuevo Refugio</span>
+                </button>
+                <button class="modal-option" data-form="voluntario">
+                    <span class="modal-icon">👤</span>
+                    <span class="modal-text">Voluntario</span>
+                </button>
+                <button class="modal-option" data-form="afectado">
+                    <span class="modal-icon">🚨</span>
+                    <span class="modal-text">Necesidad Urgente</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; <span id="anioCopyright"></span> - Sistema de Información de Refugios Venezuela</p>
+            <p>Creado por <strong>Cesar Sarmiento</strong> - Todos los derechos reservados</p>
+            <p>Actualizado: <span id="fechaActualizacion"></span></p>
+            <button id="adminLoginBtn" class="admin-login-btn">🔐 Acceso Administrador</button>
+        </div>
+    </footer>
+
+    <!-- Modal de Login Administrador -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Acceso Administrador</h3>
+                <button class="close-modal" id="closeAdminLogin">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="adminPassword">Contraseña</label>
+                        <input type="password" id="adminPassword" required>
+                    </div>
+                    <button type="submit" class="submit-btn">Ingresar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
